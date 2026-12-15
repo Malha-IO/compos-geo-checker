@@ -42,5 +42,9 @@ Ele não traz o conteúdo da skill, do reasoning pack nem das políticas do comp
 | 2026-12-15 | Release Review | Esse PR também foi mesclado por um merge commit, de novo com um e-mail do domínio da empresa como autor. |
 | 2026-12-15 | Release Review | O dono do produto manteve a decisão de aceitar e documentar o histórico, sem reescrita. |
 | 2026-12-15 | Implementation | O [SANEAMENTO.md](SANEAMENTO.md) passou a descrever o histórico como um marco datado, sem garantir a identidade de commits futuros, num PR. |
+| 2026-12-15 | Release Review | Esse PR também foi mesclado por um merge commit. |
+| 2026-12-15 | Release Review | O dono do produto escolheu a opção B da proposta de proteção da `main`, sem aprovação obrigatória. |
+| 2026-12-15 | Implementation | Uma nova issue aplicou a proteção da `main` com uma conta admin, pela API. A leitura das regras efetivas confirmou a aplicação. |
+| 2026-12-15 | Implementation | O [SANEAMENTO.md](SANEAMENTO.md) passou a registrar a proteção aplicada, num PR. |
 
 As próximas linhas entram a cada etapa.
