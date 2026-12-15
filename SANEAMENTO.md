@@ -91,7 +91,7 @@ Conferidos em 2026-12-15, depois da abertura e do primeiro merge, antes deste re
 
 Em 2026-12-15, o primeiro PR depois da abertura entrou na `main` por um merge commit. O conteúdo desse commit é idêntico ao do último commit revisado do PR. O autor do merge commit traz o nome da empresa e um e-mail do domínio da empresa. É o mesmo tipo de metadado que fez o histórico do repositório anterior ficar de fora.
 
-O dono do produto comparou as alternativas e decidiu manter o histórico como está, sem reescrita, e registrar o fato aqui. Os motivos:
+O dono do produto recebeu uma comparação das alternativas e decidiu manter o histórico como está, sem reescrita, e registrar o fato aqui. Pontos da comparação:
 
 - O e-mail é um endereço da empresa, não um endereço pessoal.
 - Reescrever a `main` não tiraria o commit do GitHub. Ele continuaria acessível pelo SHA e registrado no PR, e as cópias já feitas não seriam alcançadas.
