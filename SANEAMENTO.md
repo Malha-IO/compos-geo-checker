@@ -1,6 +1,6 @@
 # Saneamento e abertura
 
-Este checklist foi preenchido e revisado por uma pessoa antes de o repositório deixar de ser privado. O repositório foi aberto em 2026-12-15. Este arquivo registra o que foi conferido, o que continua pendente e uma proposta de proteção da `main` que ainda não foi aplicada.
+Este checklist foi preenchido e revisado por uma pessoa antes de o repositório deixar de ser privado. O repositório foi aberto em 2026-12-15. Este arquivo registra o que foi conferido, o que continua pendente e a proteção da `main`, aplicada em 2026-12-15.
 
 ## Origem deste repositório
 
@@ -75,7 +75,7 @@ Marco de 2026-12-15, conferido depois do merge do segundo PR posterior à abertu
 | Licença presente | Ok. Apache 2.0, decidida pelo dono do produto. `LICENSE` traz o texto oficial (SHA-256 `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`), e `NOTICE` traz o titular do copyright. |
 | Organização | Ok. Malha-IO, decidida pelo dono do produto. |
 | CI | Roda `node --test` em Node 20, com o token só de leitura, sem segredos e sem deploy. Passou no commit `82e26d0`. |
-| Main protegida | **Pendente.** Em 2026-12-15, depois da abertura, a `main` não tinha proteção nem ruleset. A proposta está em "Proposta de proteção da main", abaixo. |
+| Main protegida | Feita em 2026-12-15. Logo depois da abertura, a `main` não tinha proteção nem ruleset. Mais tarde, no mesmo dia, um ruleset passou a proteger a `main`, sem exceções. Veja "Proteção da main", abaixo. |
 
 ## Pendências
 
@@ -101,9 +101,9 @@ No mesmo dia, o segundo PR depois da abertura, que registrou essa decisão, tamb
 
 Limites deste registro:
 
-- Em 2026-12-15, os settings permitiam o merge commit, e a `main` não tinha proteção. Enquanto for assim, cada PR que entrar por merge commit acrescenta à `main` outro commit com a identidade associada à conta que fez o merge. O PR que acrescentou esta seção também pode entrar assim.
+- Em 2026-12-15, até a aplicação da proteção, os settings permitiam o merge commit e a `main` não tinha proteção. O PR que acrescentou esta seção também entrou por merge commit.
 - Este arquivo não garante o e-mail `noreply` em commits futuros. A identidade de um commit novo depende do método de merge e da conta que faz o merge.
-- A proposta de proteção abaixo restringe o merge na `main` a squash. Ela só tem efeito depois de aplicada.
+- A proteção aplicada em 2026-12-15 restringe o merge na `main` a squash. Num squash, o autor do commit é a conta de quem faz o merge, com o e-mail definido nessa conta.
 
 ## Revisão humana
 
@@ -111,11 +111,11 @@ Limites deste registro:
 
 Em 2026-12-15, o dono do produto foi perguntado se tinha revisado este arquivo e respondeu que sim. A pergunta apontava para a `main`, sem citar um commit. Até a resposta, o log de atividade do GitHub registrava um único evento neste repositório: a criação da `main` no commit `82e26d0`, anterior à pergunta. Por isso, a versão revisada é a do commit `82e26d0`. Esta atualização acrescenta os fatos posteriores e marca a revisão como feita. Ela também passa por PR e precisa da sua própria revisão.
 
-## Proposta de proteção da main (não aplicada)
+## Proteção da main
 
-Esta proposta **não está aplicada**. Aplicar exige uma conta admin e uma decisão do dono do produto, que também escolhe entre as opções abaixo.
+Em 2026-12-15, o dono do produto escolheu a opção B, descrita abaixo. No mesmo dia, uma conta admin criou o ruleset pela API, enviando o JSON abaixo para `POST /repos/Malha-IO/compos-geo-checker/rulesets`.
 
-### Regras propostas
+### Regras
 
 | Regra | Efeito |
 | -- | -- |
@@ -124,25 +124,19 @@ Esta proposta **não está aplicada**. Aplicar exige uma conta admin e uma decis
 | Bloquear a deleção | A `main` não pode ser apagada. |
 | Bloquear o force push (`non_fast_forward`) | O histórico publicado não pode ser reescrito. |
 | Histórico linear | Não entram merge commits na `main`. |
-| PR obrigatório, só com squash | Toda mudança entra por PR, como um commit só. O histórico anterior mostrou que merge commits trazem metadados indesejados, como o e-mail do autor e o nome do branch. |
-| 1 aprovação, descartada a cada push novo, e aprovação do último push | Outra pessoa revisa a versão final do PR. |
+| PR obrigatório, só com squash | Toda mudança entra por PR, como um commit só. |
+| Sem aprovação obrigatória | Opção B: 0 aprovações e sem aprovação do último push. Aprovações dadas são descartadas a cada push novo. |
 | Conversas resolvidas | O PR não entra com comentário de revisão em aberto. |
 | Check `test` obrigatório, com o branch atualizado | A CI precisa passar sobre a versão atual da `main`. |
 
-### Opções para decidir
+### Opções que foram apresentadas
 
-- **A (recomendada quando houver duas pessoas com acesso confirmadas):** 1 aprovação, como no JSON abaixo.
-- **B (enquanto só uma pessoa puder aprovar):** a mesma configuração com `required_approving_review_count: 0` e `require_last_push_approval: false`. O PR e a CI continuam obrigatórios, mas sem revisão de outra pessoa. Com a opção A e uma pessoa só, nenhum PR consegue entrar.
+- **A:** 1 aprovação de outra pessoa, com aprovação do último push. Recomendada quando houver duas pessoas com acesso confirmadas. Com uma pessoa só, nenhum PR conseguiria entrar.
+- **B (escolhida):** 0 aprovações e sem aprovação do último push. O PR e a CI continuam obrigatórios, mas sem revisão de outra pessoa.
 
-### Impacto
+Passar para a opção A exige editar o ruleset e uma nova decisão do dono do produto.
 
-- Pushes direto na `main` deixam de funcionar, inclusive os dos admins.
-- O ruleset restringe o merge a squash, mas os settings do repositório continuam oferecendo os três métodos. Desligar o merge commit e o rebase nos settings deixa a tela coerente com o ruleset.
-- Num squash, o autor do commit na `main` é a conta de quem abriu o PR, com o e-mail definido nessa conta. Para manter o e-mail `noreply`, a conta precisa ter o e-mail privado ativado no GitHub.
-
-### Como aplicar
-
-Uma conta admin cria o ruleset em Settings → Rules → Rulesets, ou pela API, enviando o JSON abaixo para `POST /repos/Malha-IO/compos-geo-checker/rulesets`. Depois, a conta confere que a regra aparece como ativa e que um push direto na `main` é recusado.
+### JSON enviado
 
 ```json
 {
@@ -152,23 +146,33 @@ Uma conta admin cria o ruleset em Settings → Rules → Rulesets, ou pela API, 
   "bypass_actors": [],
   "conditions": {
     "ref_name": {
-      "include": ["~DEFAULT_BRANCH"],
+      "include": [
+        "~DEFAULT_BRANCH"
+      ],
       "exclude": []
     }
   },
   "rules": [
-    { "type": "deletion" },
-    { "type": "non_fast_forward" },
-    { "type": "required_linear_history" },
+    {
+      "type": "deletion"
+    },
+    {
+      "type": "non_fast_forward"
+    },
+    {
+      "type": "required_linear_history"
+    },
     {
       "type": "pull_request",
       "parameters": {
-        "required_approving_review_count": 1,
+        "required_approving_review_count": 0,
         "dismiss_stale_reviews_on_push": true,
         "require_code_owner_review": false,
-        "require_last_push_approval": true,
+        "require_last_push_approval": false,
         "required_review_thread_resolution": true,
-        "allowed_merge_methods": ["squash"]
+        "allowed_merge_methods": [
+          "squash"
+        ]
       }
     },
     {
@@ -177,7 +181,10 @@ Uma conta admin cria o ruleset em Settings → Rules → Rulesets, ou pela API, 
         "strict_required_status_checks_policy": true,
         "do_not_enforce_on_create": false,
         "required_status_checks": [
-          { "context": "test", "integration_id": 15368 }
+          {
+            "context": "test",
+            "integration_id": 15368
+          }
         ]
       }
     }
@@ -186,3 +193,25 @@ Uma conta admin cria o ruleset em Settings → Rules → Rulesets, ou pela API, 
 ```
 
 O `integration_id` 15368 é o do GitHub Actions, o app que publica o check `test` neste repositório.
+
+Ao gravar o ruleset, o GitHub acrescentou parâmetros com valores padrão: lista de revisores obrigatórios vazia, restrição de quem descarta revisões desligada e uma aprovação extra para PRs abertos pelo Copilot sem colaborador humano. Pela documentação da API, essa aprovação extra só vale quando o número de aprovações exigido não é zero.
+
+### Verificação
+
+Em 2026-12-15, logo depois da aplicação, a leitura pela API mostrou:
+
+- o ruleset ativo, com as regras acima e sem exceções;
+- as cinco regras como efetivas na `main`;
+- os branches de trabalho sem regras.
+
+Nenhum push direto na `main` foi tentado como teste, porque, se a regra falhasse, o teste mudaria a `main` pública.
+
+### Impacto
+
+- Pushes direto na `main` deixam de funcionar, inclusive os dos admins.
+- Em 2026-12-15, os settings do repositório ainda ofereciam os três métodos de merge. O ruleset barra o merge commit e o rebase na `main`. Desligar os dois nos settings é uma decisão separada, que só deixaria a tela coerente com o ruleset.
+- Para manter o e-mail `noreply` num squash, a conta que faz o merge precisa ter o e-mail privado ativado no GitHub.
+
+### Como reverter
+
+Uma conta admin apaga o ruleset ou muda o `enforcement` dele para `disabled`, em Settings → Rules → Rulesets ou pela API.
