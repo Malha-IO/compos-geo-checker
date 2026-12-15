@@ -30,5 +30,11 @@ Ele não traz o conteúdo da skill, do reasoning pack nem das políticas do comp
 | 2026-12-15 | Release Review | Uma pessoa mesclou o PR. |
 | 2026-12-15 | Release Review | O dono do produto escolheu o nome do repositório novo e aprovou um commit único, com o nome do titular e o e-mail `noreply` do GitHub. Também aprovou um resumo das regras de distribuição, sem ampliar a aprovação para pontos que não foram apresentados. |
 | 2026-12-15 | Implementation | Este repositório foi criado, privado, com um único commit a partir da árvore revisada do repositório anterior, e com o saneamento atualizado. |
+| 2026-12-15 | QA Validation | Uma QA aprovou este repositório no commit único: histórico de 1 commit, testes e CI verdes, SHAs do repositório anterior sem resposta aqui e saneamento coerente. |
+| 2026-12-15 | Release Review | O dono do produto aprovou os pontos das regras de distribuição que não estavam no resumo, depois de corrigida uma frase do resumo que não estava no documento. Também informou que revisou o [SANEAMENTO.md](SANEAMENTO.md). O log do GitHub mostra que a `main` tinha só o commit inicial nesse momento. |
+| 2026-12-15 | Release Review | A issue foi concluída com o repositório ainda privado. Tornar público ficou como decisão separada. |
+| 2026-12-15 | Abertura | Antes da abertura, uma varredura com gitleaks no histórico e na árvore do commit inicial não encontrou vazamentos. |
+| 2026-12-15 | Abertura | O dono do produto informou que tornou o repositório público. Uma verificação depois da abertura confirmou o acesso público, a `main` ainda no commit inicial e a `main` sem proteção. |
+| 2026-12-15 | Implementation | Uma nova issue atualizou o [SANEAMENTO.md](SANEAMENTO.md) e este relatório depois da abertura e propôs uma proteção da `main`, sem aplicá-la. Num PR. |
 
 As próximas linhas entram a cada etapa.

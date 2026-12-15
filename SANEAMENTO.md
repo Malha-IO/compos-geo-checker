@@ -1,6 +1,6 @@
-# Saneamento antes de abrir
+# Saneamento e abertura
 
-Este checklist precisa estar completo, e revisado por uma pessoa, antes de o repositório deixar de ser privado. Ele não muda a visibilidade: abrir é uma decisão separada.
+Este checklist foi preenchido e revisado por uma pessoa antes de o repositório deixar de ser privado. O repositório foi aberto em 2026-12-15. Este arquivo registra o que foi conferido, o que continua pendente e uma proposta de proteção da `main` que ainda não foi aplicada.
 
 ## Origem deste repositório
 
@@ -14,9 +14,22 @@ Este repositório começou com **um único commit**, criado em 2026-12-15 a part
 
 Decisões do dono do produto, em 2026-12-15: nome do repositório, commit único, autor com o nome do titular e o e-mail `noreply` do GitHub.
 
+Depois da abertura, os SHAs do repositório anterior continuam sem resposta aqui: a API responde que o commit não existe e a página do commit responde 404.
+
 ## Varredura automática
 
-Nenhum scanner dedicado (gitleaks, trufflehog) estava instalado. A varredura usou expressões regulares sobre todo o histórico deste repositório (`git log -p --all`):
+### Scanner dedicado
+
+Em 2026-12-15, antes da abertura, o gitleaks v8.30.1 rodou sobre o commit inicial (`82e26d0`). Ele usou a imagem oficial do projeto, num contêiner sem rede, com o repositório montado só para leitura e a saída redigida:
+
+| Modo | Alvo | Resultado |
+| -- | -- | -- |
+| Histórico (`git`, todas as refs) | Clone espelho com a única ref, `main`, e 1 commit | Nenhum vazamento |
+| Diretório (`dir`) | Árvore do commit `82e26d0` | Nenhum vazamento |
+
+### Expressões regulares
+
+Antes do scanner, a varredura usou expressões regulares sobre todo o histórico deste repositório (`git log -p --all`). A mesma varredura foi repetida junto com o scanner, com o mesmo resultado:
 
 | Verificação | Ocorrências |
 | -- | -- |
@@ -32,18 +45,19 @@ Nenhum scanner dedicado (gitleaks, trufflehog) estava instalado. A varredura uso
 | Caminho local de máquina | 0 |
 | Termos da skill e das políticas do compOS | Só as frases que dizem que esse conteúdo **não** está aqui |
 
-Recomendação antes de abrir: rodar também `gitleaks detect` e anexar o resultado aqui.
-
 ## Metadados do repositório
+
+Conferidos em 2026-12-15, depois da abertura:
 
 | Verificação | Resultado |
 | -- | -- |
-| Commits | 1 |
+| Commits na `main` | 1 |
 | Autor e committer | O nome do titular do copyright com o e-mail `noreply` do GitHub |
-| Visibilidade | `private` |
-| Fork | Não permitido |
+| Visibilidade | `public` |
+| Fork | Permitido, como em todo repositório público |
 | Segredos de Actions | 0 |
 | Webhooks | 0 |
+| Deploy keys | 0 |
 | GitHub Pages | Desligado |
 | Wiki | Desligada |
 | Descrição e site | Só a descrição da ferramenta, sem site |
@@ -60,18 +74,97 @@ Recomendação antes de abrir: rodar também `gitleaks detect` e anexar o result
 | README presente | Ok. Diz o que a ferramenta faz e não faz e aponta para este checklist e para o `FLUXO.md`. |
 | Licença presente | Ok. Apache 2.0, decidida pelo dono do produto. `LICENSE` traz o texto oficial (SHA-256 `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`), e `NOTICE` traz o titular do copyright. |
 | Organização | Ok. Malha-IO, decidida pelo dono do produto. |
-| CI | Roda `node --test` em Node 20, sem segredos e sem deploy. |
-| Main protegida | **Pendente.** Configurar ao abrir: checagem `test` obrigatória, uma aprovação, sem force push e sem apagar a branch. |
+| CI | Roda `node --test` em Node 20, com o token só de leitura, sem segredos e sem deploy. Passou no commit `82e26d0`. |
+| Main protegida | **Pendente.** Em 2026-12-15, depois da abertura, a `main` não tinha proteção nem ruleset. A proposta está em "Proposta de proteção da main", abaixo. |
 
-## Pendências antes de abrir
+## Pendências
 
 | Pendência | Situação |
 | -- | -- |
-| Regras de distribuição autêntica | **Aprovação parcial.** Em 2026-12-15, o dono do produto aprovou um resumo das regras e pediu para não ampliar a aprovação para afirmações que não foram apresentadas. O documento integral das regras tem pontos que não estavam no resumo, e o resumo tem um ponto que não está no documento. O documento só conta como aprovado depois de alinhado ao resumo ou com os pontos que faltam aprovados. |
+| Regras de distribuição autêntica | **Aprovadas.** Em 2026-12-15, o dono do produto aprovou primeiro um resumo das regras e depois os pontos do documento integral que não estavam no resumo. Uma frase do resumo que não estava no documento foi corrigida antes da segunda aprovação. |
 | Pessoas com acesso de admin | **Pendente.** Duas pessoas responsáveis foram indicadas pelo dono do produto. Falta confirmar quais contas admin são delas e se as demais contas admin herdadas da organização continuam. |
-| Varredura com scanner dedicado | Recomendada, ainda não feita. |
-| Revisão humana deste checklist | Pendente (abaixo). |
+| Autenticação em dois fatores | **Recomendada.** A organização não exige 2FA. Exigir é uma decisão separada. |
+| Varredura com scanner dedicado | Feita. Veja "Scanner dedicado", acima. |
+| Revisão humana deste checklist | Feita. Veja abaixo. |
 
 ## Revisão humana
 
-- [ ] Checklist revisado por uma pessoa responsável pelo produto, com a data registrada.
+- [x] Checklist revisado por uma pessoa responsável pelo produto, com a data registrada.
+
+Em 2026-12-15, o dono do produto foi perguntado se tinha revisado este arquivo e respondeu que sim. A pergunta apontava para a `main`, sem citar um commit. O log de atividade do GitHub mostra um único evento neste repositório, a criação da `main` no commit `82e26d0`, anterior à pergunta. Por isso, a versão revisada é a do commit `82e26d0`. Esta atualização acrescenta os fatos posteriores e marca a revisão como feita. Ela também passa por PR e precisa da sua própria revisão.
+
+## Proposta de proteção da main (não aplicada)
+
+Esta proposta **não está aplicada**. Aplicar exige uma conta admin e uma decisão do dono do produto, que também escolhe entre as opções abaixo.
+
+### Regras propostas
+
+| Regra | Efeito |
+| -- | -- |
+| Alvo: o branch padrão (`main`) | Vale só para a `main`. Os branches de trabalho continuam livres. |
+| Sem exceções (`bypass_actors` vazio) | Ninguém, nem os admins, passa por cima das regras sem antes editar ou desligar o ruleset, e a edição fica registrada. |
+| Bloquear a deleção | A `main` não pode ser apagada. |
+| Bloquear o force push (`non_fast_forward`) | O histórico publicado não pode ser reescrito. |
+| Histórico linear | Não entram merge commits na `main`. |
+| PR obrigatório, só com squash | Toda mudança entra por PR, como um commit só. O histórico anterior mostrou que merge commits trazem metadados indesejados, como o e-mail do autor e o nome do branch. |
+| 1 aprovação, descartada a cada push novo, e aprovação do último push | Outra pessoa revisa a versão final do PR. |
+| Conversas resolvidas | O PR não entra com comentário de revisão em aberto. |
+| Check `test` obrigatório, com o branch atualizado | A CI precisa passar sobre a versão atual da `main`. |
+
+### Opções para decidir
+
+- **A (recomendada quando houver duas pessoas com acesso confirmadas):** 1 aprovação, como no JSON abaixo.
+- **B (enquanto só uma pessoa puder aprovar):** a mesma configuração com `required_approving_review_count: 0` e `require_last_push_approval: false`. O PR e a CI continuam obrigatórios, mas sem revisão de outra pessoa. Com a opção A e uma pessoa só, nenhum PR consegue entrar.
+
+### Impacto
+
+- Pushes direto na `main` deixam de funcionar, inclusive os dos admins.
+- O ruleset restringe o merge a squash, mas os settings do repositório continuam oferecendo os três métodos. Desligar o merge commit e o rebase nos settings deixa a tela coerente com o ruleset.
+- Num squash, o autor do commit na `main` é a conta de quem abriu o PR, com o e-mail definido nessa conta. Para manter o e-mail `noreply`, a conta precisa ter o e-mail privado ativado no GitHub.
+
+### Como aplicar
+
+Uma conta admin cria o ruleset em Settings → Rules → Rulesets, ou pela API, enviando o JSON abaixo para `POST /repos/Malha-IO/compos-geo-checker/rulesets`. Depois, a conta confere que a regra aparece como ativa e que um push direto na `main` é recusado.
+
+```json
+{
+  "name": "proteger-main",
+  "target": "branch",
+  "enforcement": "active",
+  "bypass_actors": [],
+  "conditions": {
+    "ref_name": {
+      "include": ["~DEFAULT_BRANCH"],
+      "exclude": []
+    }
+  },
+  "rules": [
+    { "type": "deletion" },
+    { "type": "non_fast_forward" },
+    { "type": "required_linear_history" },
+    {
+      "type": "pull_request",
+      "parameters": {
+        "required_approving_review_count": 1,
+        "dismiss_stale_reviews_on_push": true,
+        "require_code_owner_review": false,
+        "require_last_push_approval": true,
+        "required_review_thread_resolution": true,
+        "allowed_merge_methods": ["squash"]
+      }
+    },
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": true,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          { "context": "test", "integration_id": 15368 }
+        ]
+      }
+    }
+  ]
+}
+```
+
+O `integration_id` 15368 é o do GitHub Actions, o app que publica o check `test` neste repositório.
