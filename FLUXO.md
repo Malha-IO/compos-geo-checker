@@ -39,5 +39,8 @@ Ele não traz o conteúdo da skill, do reasoning pack nem das políticas do comp
 | 2026-12-15 | Release Review | Uma pessoa mesclou o PR por um merge commit. O autor desse commit usava um e-mail do domínio da empresa. |
 | 2026-12-15 | Release Review | Depois de receber uma comparação das alternativas, o dono do produto decidiu manter o histórico público como está, sem reescrita, e documentá-lo. |
 | 2026-12-15 | Implementation | O [SANEAMENTO.md](SANEAMENTO.md) e este relatório registraram o merge commit e a decisão, num PR. |
+| 2026-12-15 | Release Review | Esse PR também foi mesclado por um merge commit, de novo com um e-mail do domínio da empresa como autor. |
+| 2026-12-15 | Release Review | O dono do produto manteve a decisão de aceitar e documentar o histórico, sem reescrita. |
+| 2026-12-15 | Implementation | O [SANEAMENTO.md](SANEAMENTO.md) passou a descrever o histórico como um marco datado, sem garantir a identidade de commits futuros, num PR. |
 
 As próximas linhas entram a cada etapa.
