@@ -47,12 +47,12 @@ Antes do scanner, a varredura usou expressões regulares sobre todo o histórico
 
 ## Metadados do repositório
 
-Conferidos em 2026-12-15, depois da abertura e do primeiro merge, antes deste registro:
+Marco de 2026-12-15, conferido depois do merge do segundo PR posterior à abertura e antes deste registro. A tabela descreve a `main` nesse marco. Commits posteriores não estão cobertos por ela; o histórico do próprio repositório é a fonte para eles.
 
 | Verificação | Resultado |
 | -- | -- |
-| Commits na `main` | 4: o commit inicial, os dois commits do primeiro PR e o merge commit desse PR |
-| Autor e committer | Nos três commits de conteúdo, o nome do titular do copyright com o e-mail `noreply` do GitHub. No merge commit, o nome da empresa com um e-mail do domínio da empresa como autor, e o GitHub como committer. Veja "Merge commit no histórico público". |
+| Tipos de commit na `main` | O commit inicial, os commits de conteúdo dos dois PRs posteriores à abertura e um merge commit para cada um desses PRs. |
+| Autor e committer | Nos commits de conteúdo e no commit inicial, o nome do titular do copyright com o e-mail `noreply` do GitHub. Nos dois merge commits, o nome da empresa com um e-mail do domínio da empresa como autor, e o GitHub como committer. Veja "Merge commits no histórico público". |
 | Visibilidade | `public` |
 | Fork | Permitido, como em todo repositório público |
 | Segredos de Actions | 0 |
@@ -87,7 +87,7 @@ Conferidos em 2026-12-15, depois da abertura e do primeiro merge, antes deste re
 | Varredura com scanner dedicado | Feita. Veja "Scanner dedicado", acima. |
 | Revisão humana deste checklist | Feita. Veja abaixo. |
 
-## Merge commit no histórico público
+## Merge commits no histórico público
 
 Em 2026-12-15, o primeiro PR depois da abertura entrou na `main` por um merge commit. O conteúdo desse commit é idêntico ao do último commit revisado do PR. O autor do merge commit traz o nome da empresa e um e-mail do domínio da empresa. É o mesmo tipo de metadado que fez o histórico do repositório anterior ficar de fora.
 
@@ -97,7 +97,13 @@ O dono do produto recebeu uma comparação das alternativas e decidiu manter o h
 - Reescrever a `main` não tiraria o commit do GitHub. Ele continuaria acessível pelo SHA e registrado no PR, e as cópias já feitas não seriam alcançadas.
 - Um force push traria riscos para quem já tem o repositório e para os registros que citam o commit.
 
-Para não repetir o caso, a proposta de proteção abaixo restringe o merge na `main` a squash.
+No mesmo dia, o segundo PR depois da abertura, que registrou essa decisão, também entrou na `main` por um merge commit, com o mesmo tipo de autor. O dono do produto manteve a decisão de aceitar e documentar o histórico, sem reescrita.
+
+Limites deste registro:
+
+- Em 2026-12-15, os settings permitiam o merge commit, e a `main` não tinha proteção. Enquanto for assim, cada PR que entrar por merge commit acrescenta à `main` outro commit com a identidade associada à conta que fez o merge. O PR que acrescentou esta seção também pode entrar assim.
+- Este arquivo não garante o e-mail `noreply` em commits futuros. A identidade de um commit novo depende do método de merge e da conta que faz o merge.
+- A proposta de proteção abaixo restringe o merge na `main` a squash. Ela só tem efeito depois de aplicada.
 
 ## Revisão humana
 
