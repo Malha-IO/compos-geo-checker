@@ -91,7 +91,7 @@ Conferidos em 2026-12-15, depois da abertura:
 
 - [x] Checklist revisado por uma pessoa responsável pelo produto, com a data registrada.
 
-Em 2026-12-15, o dono do produto foi perguntado se tinha revisado este arquivo e respondeu que sim. A pergunta apontava para a `main`, sem citar um commit. O log de atividade do GitHub mostra um único evento neste repositório, a criação da `main` no commit `82e26d0`, anterior à pergunta. Por isso, a versão revisada é a do commit `82e26d0`. Esta atualização acrescenta os fatos posteriores e marca a revisão como feita. Ela também passa por PR e precisa da sua própria revisão.
+Em 2026-12-15, o dono do produto foi perguntado se tinha revisado este arquivo e respondeu que sim. A pergunta apontava para a `main`, sem citar um commit. Até a resposta, o log de atividade do GitHub registrava um único evento neste repositório: a criação da `main` no commit `82e26d0`, anterior à pergunta. Por isso, a versão revisada é a do commit `82e26d0`. Esta atualização acrescenta os fatos posteriores e marca a revisão como feita. Ela também passa por PR e precisa da sua própria revisão.
 
 ## Proposta de proteção da main (não aplicada)
 
