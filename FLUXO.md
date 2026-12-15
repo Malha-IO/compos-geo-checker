@@ -36,5 +36,8 @@ Ele não traz o conteúdo da skill, do reasoning pack nem das políticas do comp
 | 2026-12-15 | Abertura | Antes da abertura, uma varredura com gitleaks no histórico e na árvore do commit inicial não encontrou vazamentos. |
 | 2026-12-15 | Abertura | O dono do produto informou que tornou o repositório público. Uma verificação depois da abertura confirmou o acesso público, a `main` ainda no commit inicial e a `main` sem proteção. |
 | 2026-12-15 | Implementation | Uma nova issue atualizou o [SANEAMENTO.md](SANEAMENTO.md) e este relatório depois da abertura e propôs uma proteção da `main`, sem aplicá-la. Num PR. |
+| 2026-12-15 | Release Review | Uma pessoa mesclou o PR por um merge commit. O autor desse commit usava um e-mail do domínio da empresa. |
+| 2026-12-15 | Release Review | Depois de receber uma comparação das alternativas, o dono do produto decidiu manter o histórico público como está, sem reescrita, e documentá-lo. |
+| 2026-12-15 | Implementation | O [SANEAMENTO.md](SANEAMENTO.md) e este relatório registraram o merge commit e a decisão, num PR. |
 
 As próximas linhas entram a cada etapa.

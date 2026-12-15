@@ -47,12 +47,12 @@ Antes do scanner, a varredura usou expressões regulares sobre todo o histórico
 
 ## Metadados do repositório
 
-Conferidos em 2026-12-15, depois da abertura:
+Conferidos em 2026-12-15, depois da abertura e do primeiro merge, antes deste registro:
 
 | Verificação | Resultado |
 | -- | -- |
-| Commits na `main` | 1 |
-| Autor e committer | O nome do titular do copyright com o e-mail `noreply` do GitHub |
+| Commits na `main` | 4: o commit inicial, os dois commits do primeiro PR e o merge commit desse PR |
+| Autor e committer | Nos três commits de conteúdo, o nome do titular do copyright com o e-mail `noreply` do GitHub. No merge commit, o nome da empresa com um e-mail do domínio da empresa como autor, e o GitHub como committer. Veja "Merge commit no histórico público". |
 | Visibilidade | `public` |
 | Fork | Permitido, como em todo repositório público |
 | Segredos de Actions | 0 |
@@ -86,6 +86,18 @@ Conferidos em 2026-12-15, depois da abertura:
 | Autenticação em dois fatores | **Recomendada.** A organização não exige 2FA. Exigir é uma decisão separada. |
 | Varredura com scanner dedicado | Feita. Veja "Scanner dedicado", acima. |
 | Revisão humana deste checklist | Feita. Veja abaixo. |
+
+## Merge commit no histórico público
+
+Em 2026-12-15, o primeiro PR depois da abertura entrou na `main` por um merge commit. O conteúdo desse commit é idêntico ao do último commit revisado do PR. O autor do merge commit traz o nome da empresa e um e-mail do domínio da empresa. É o mesmo tipo de metadado que fez o histórico do repositório anterior ficar de fora.
+
+O dono do produto recebeu uma comparação das alternativas e decidiu manter o histórico como está, sem reescrita, e registrar o fato aqui. Pontos da comparação:
+
+- O e-mail é um endereço da empresa, não um endereço pessoal.
+- Reescrever a `main` não tiraria o commit do GitHub. Ele continuaria acessível pelo SHA e registrado no PR, e as cópias já feitas não seriam alcançadas.
+- Um force push traria riscos para quem já tem o repositório e para os registros que citam o commit.
+
+Para não repetir o caso, a proposta de proteção abaixo restringe o merge na `main` a squash.
 
 ## Revisão humana
 
