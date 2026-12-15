@@ -1,0 +1,17 @@
+{
+  "name": "geo-check",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Confere robots.txt, sitemap, canonical e hreflang de um site estático gerado, sem acessar a rede.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "geo-check": "geo-check.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
